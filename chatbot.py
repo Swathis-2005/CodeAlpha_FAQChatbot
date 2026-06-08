@@ -3,7 +3,7 @@ from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
 
-# FAQ Data
+# ---------------- FAQ DATA ----------------
 faq = {
     "what is ai": "AI stands for Artificial Intelligence.",
     "what is artificial intelligence": "Artificial Intelligence is the simulation of human intelligence by machines.",
@@ -20,77 +20,107 @@ faq = {
 questions = list(faq.keys())
 answers = list(faq.values())
 
-# Page Config
+# ---------------- PAGE CONFIG ----------------
 st.set_page_config(
     page_title="AI FAQ Chatbot",
     page_icon="🤖",
     layout="centered"
 )
 
-# Custom CSS
+# ---------------- CUSTOM CSS (COLOURFUL UI) ----------------
 st.markdown("""
 <style>
-.main {
-    background-color: #0E1117;
+
+/* Animated gradient background */
+.stApp {
+    background: linear-gradient(-45deg, #ff6a00, #ee0979, #2193b0, #6dd5ed);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
 }
 
+/* Background animation */
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Title */
 h1 {
     color: white;
     text-align: center;
+    font-size: 40px;
+    text-shadow: 2px 2px 10px black;
 }
 
+/* Input box */
 .stTextInput>div>div>input {
-    background-color: #262730;
-    color: white;
-    border-radius: 10px;
+    background-color: #ffffff;
+    color: black;
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 16px;
 }
 
+/* Button styling */
 .stButton>button {
     width: 100%;
-    border-radius: 10px;
+    border-radius: 12px;
     height: 3em;
-    background-color: #4CAF50;
+    background: linear-gradient(to right, #ff512f, #dd2476);
     color: white;
     font-size: 18px;
+    font-weight: bold;
+    border: none;
+    transition: 0.3s;
 }
 
+/* Button hover effect */
+.stButton>button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(to right, #24c6dc, #514a9d);
+}
+
+/* Chat box */
 .chat-box {
-    background-color: #262730;
-    padding: 15px;
-    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 18px;
+    border-radius: 15px;
     color: white;
     margin-top: 20px;
     font-size: 18px;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.3);
 }
+
+/* Warning text */
+.stAlert {
+    border-radius: 10px;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
-# Title
+# ---------------- TITLE ----------------
 st.title("🤖 AI FAQ Chatbot")
+st.write("Ask AI & Python related questions in a smart way 💬")
 
-st.write("Ask AI & Python related questions")
-
-# User Input
+# ---------------- INPUT ----------------
 user_question = st.text_input("💬 Enter your question")
 
-# Button
+# ---------------- BUTTON ----------------
 if st.button("🚀 Get Answer"):
 
     if user_question.strip() == "":
         st.warning("⚠ Please enter a question")
 
     else:
-
         all_questions = questions + [user_question.lower()]
-
         vectorizer = CountVectorizer().fit_transform(all_questions)
-
         vectors = vectorizer.toarray()
 
         similarity = cosine_similarity([vectors[-1]], vectors[:-1])
-
         index = np.argmax(similarity)
-
         score = similarity[0][index]
 
         if score < 0.2:
@@ -98,9 +128,14 @@ if st.button("🚀 Get Answer"):
         else:
             response = answers[index]
 
-        # Chat style response
+        # ---------------- OUTPUT ----------------
         st.markdown(f"""
         <div class="chat-box">
         🤖 <b>Bot:</b> {response}
         </div>
         """, unsafe_allow_html=True)
+
+
+
+
+    
